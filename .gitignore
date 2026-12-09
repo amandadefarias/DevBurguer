@@ -1,0 +1,32 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (chaves secretas)
+.env
+.env.*
+!.env.example
+
+# Build
+dist/
+dist-ssr/
+
+# Logs
+*.log
+
+# Uploads feitos pela aplicação
+devburguer-api/uploads/*
+!devburguer-api/uploads/.gitkeep
+
+# Seed do professor (repositório próprio) e pasta vazia
+database/
+devburguer-front/
+
+# Scripts de teste locais
+devburguer-api/.tmp-check.mjs
+
+# Editor / SO
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
