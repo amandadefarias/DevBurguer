@@ -40,7 +40,11 @@ export function Menu() {
     async function loadCategories() {
       const { data } = await api.get('/categories');
 
-      const newCategories = [{ id: 0, name: 'Todas' }, ...data];
+      const withoutDesserts = data.filter(
+        (category) => !category.name.toLowerCase().includes('sobremesa'),
+      );
+
+      const newCategories = [{ id: 0, name: 'Todas' }, ...withoutDesserts];
 
       setCategories(newCategories);
     }
@@ -92,7 +96,7 @@ export function Menu() {
             onClick={() => {
               navigate(
                 {
-                  path: '/cardapio',
+                  pathname: '/cardapio',
                   search: `?categoria=${category.id}`,
                 },
                 {

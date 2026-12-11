@@ -1,22 +1,29 @@
-import {Elements} from '@stripe/react-stripe-js';
+import { Elements } from '@stripe/react-stripe-js';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import GlobalStyles from './styles/globalStyles.js';
-import { RouterProvider } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
-import { router } from './routes';
-import AppProvider from './hooks/index.jsx';
-import  stripePromise  from './config/stripeConfig';
+import { ThemeProvider } from 'styled-components';
+import {Router} from './routes/index.jsx';
 
+import stripePromise from './config/stripeConfig';
+import AppProvider from './hooks/index.jsx';
+
+import GlobalStyles from './styles/globalStyles.js';
+import { standardTheme } from './styles/themes/standard.js';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <AppProvider>
-      <Elements stripe={stripePromise}>
-        <RouterProvider router={router} />
-      </Elements>
-      <GlobalStyles />
-      <ToastContainer theme="colored" autoClose={2000} />
-    </AppProvider>
+    <ThemeProvider theme={standardTheme}>
+      <AppProvider>
+        <Elements stripe={stripePromise}>
+          <BrowserRouter>
+            <Router />
+          </BrowserRouter>
+        </Elements>
+        <GlobalStyles />
+        <ToastContainer theme="colored" autoClose={2000} />
+      </AppProvider>
+    </ThemeProvider>
   </StrictMode>,
 );

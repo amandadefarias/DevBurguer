@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 export const Container = styled.footer`
-  background-color: #5c2669;
+  background-color: ${(props) => props.theme.darkPurple};
   height: 50px;
   width: 100%;
   display: flex; 
@@ -9,7 +9,7 @@ export const Container = styled.footer`
   justify-content: center;
 
   p{
-    color: #fff;
+    color: ${(props) => props.theme.white};
     font-size: 14px;
     font-weight: lighter;
 

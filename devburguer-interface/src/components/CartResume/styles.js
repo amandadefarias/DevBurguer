@@ -6,10 +6,10 @@ export const Container = styled.div`
     border-radius: 20px;
     justify-content: space-between;
     margin-bottom: 20px;
-    background-color: #fff;
+    background-color: ${(props) => props.theme.white};
 
     *{
-        color: #484848;
+        color: ${(props) => props.theme.secondBlack};
         font-weight: 500;
     }
 
@@ -26,8 +26,8 @@ export const Container = styled.div`
             font-size: 20px;
             font-weight: 700;
             margin-bottom: 20px;
-            background-color: #484848;
-            color: #fff;
+            background-color: ${(props) => props.theme.secondBlack};
+            color: ${(props) => props.theme.white};
             width: 100%;
             padding: 13px;
             text-align: center;

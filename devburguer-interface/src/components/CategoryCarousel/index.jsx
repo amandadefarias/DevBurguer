@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../services/api';
-import { useNavigate } from 'react-router-dom';
 
 import { Container, Title, Slide, CategoryButton } from './styles';
 
@@ -14,12 +13,16 @@ import 'swiper/css/navigation';
 
 export function CategoryCarousel() {
   const [categories, setCategories] = useState([]);
-  const navigate = useNavigate();
 
   useEffect(() => {
     async function loadCategories() {
       const { data } = await api.get('/categories');
-      setCategories(data);
+
+      const withoutDesserts = data.filter(
+        (category) => !category.name.toLowerCase().includes('sobremesa'),
+      );
+
+      setCategories(withoutDesserts);
     }
 
     loadCategories();
@@ -47,12 +50,10 @@ export function CategoryCarousel() {
       <SwiperSlide key={index}>
         <Slide image={category.url}>
           <CategoryButton
-          onClick={() => {
-            navigate({
+            to={{
               pathname: '/cardapio',
               search: `?categoria=${category.id}`,
-            })
-          }}
+            }}
           >
             {category.name} </CategoryButton>
         </Slide>

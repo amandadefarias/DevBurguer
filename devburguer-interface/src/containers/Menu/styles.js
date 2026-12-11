@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 export const Container = styled.div`
     width: 100%;
     min-height: 100vh;
-    background-color: #f0f0f0;
+    background-color: ${(props) => props.theme.secondWhite};
 
      background: linear-gradient(
         rgba(255, 255, 255, 0.6),
@@ -24,14 +24,14 @@ export const Banner = styled.div`
     position: relative;
     
     background: url('${BannerHamburguer}'), no-repeat;
-    background-color: #1f1f1f;
+    background-color: ${(props) => props.theme.mainBlack};
     background-position: center;
     background-size: cover;
 
     h1{
-        font-family: "Road Rage", sans-serif;
+        font-family: ${(props) => props.theme.roadRageFont};
         font-size: 90px;
-        color: #f4f4f4;
+        color: ${(props) => props.theme.darkWhite};
         line-height: 65px;
         position: absolute;
 
@@ -40,7 +40,7 @@ export const Banner = styled.div`
 
         span{
             display: block;
-            color: #fff;
+            color: ${(props) => props.theme.white};
             font-size: 20px;
         }
     }
@@ -57,13 +57,13 @@ export const CategoryButton = styled(Link)`
     text-decoration: none;
     cursor: pointer;
     background: none;
-    color: ${(props) => (props.$isActiveCategory ? '#9758a6' : '#424242')};
+    color: ${(props) => (props.$isActiveCategory ? props.theme.purple : '#424242')};
     font-size: 24px;
     font-weight: 550;
     padding-bottom: 5px;
     line-height: 20px;
     border: none;
-    border-bottom: ${(props) => props.$isActiveCategory && '3px solid #9758a6'};
+    border-bottom: ${(props) => props.$isActiveCategory && `3px solid ${props.theme.purple}`};
 `;
 
 export const ProductsContainer = styled.div`

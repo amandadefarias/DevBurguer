@@ -40,7 +40,12 @@ export function Login() {
             success: {
                 render() {
                     setTimeout(() => {
-                        navigate('/');
+                        if(userData.admin){
+                            navigate('/admin/home');
+                        } else {
+                            navigate('/');
+                        }
+                        
                     }, 2000);
                     return "Seja bem-vindo(a)!";
                 },
