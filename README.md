@@ -26,4 +26,4 @@ yarn dev
 ```
 
 ## 🚧 Status
-Em desenvolvimento — últimas aulas do curso.
+Concluído
