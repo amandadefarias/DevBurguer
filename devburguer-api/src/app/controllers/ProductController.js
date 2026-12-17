@@ -72,6 +72,18 @@ class ProductController {
     return response.status(200).json();
   }
 
+  async delete(request, response) {
+    const { id } = request.params;
+
+    const deletedProducts = await Product.destroy({ where: { id } });
+
+    if (!deletedProducts) {
+      return response.status(404).json({ error: 'Product not found' });
+    }
+
+    return response.status(204).send();
+  }
+
   async index(_request, response) {
     const products = await Product.findAll({
       include: [

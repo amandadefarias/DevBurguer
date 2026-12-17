@@ -30,6 +30,7 @@ routes.put(
   upload.single('file'),
   ProductController.update,
 );
+routes.delete('/products/:id', adminMiddleware, ProductController.delete);
 routes.get('/products', ProductController.index);
 
 routes.post(
