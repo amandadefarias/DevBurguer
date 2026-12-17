@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Bounce, toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 
-import { useCart } from '../../hooks/cartContext';
+import { useCart } from '../../hooks/CartContext';
 import { api } from '../../services/api';
 import { formatPrice } from '../../utils/fortmatPrice.js';
 import { Button } from "../Button";

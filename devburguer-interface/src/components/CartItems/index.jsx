@@ -1,5 +1,5 @@
 
-import { useCart } from '../../hooks/cartContext';
+import { useCart } from '../../hooks/CartContext';
 import { formatPrice } from '../../utils/fortmatPrice';
 import TrashIcon from '../../assets/trash.svg';
 import { Table } from '../index';

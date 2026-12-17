@@ -6,7 +6,7 @@ import {
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useCart } from '../../../hooks/cartContext';
+import { useCart } from '../../../hooks/CartContext';
 import { api } from '../../../services/api';
 import './styles.css';
 
